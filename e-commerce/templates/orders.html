@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>My Orders</h1>
+{% if orders %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>Items</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>#{{ o.id }}</td>
+      <td>{{ o.items }}</td>
+      <td>₹{{ "%.2f"|format(o.total_price) }}</td>
+      <td><span class="status status-{{ o.status }}">{{ o.status }}</span></td>
+      <td>{{ o.created_at.strftime('%d %b %Y') }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p>No orders yet. <a href="/">Start shopping!</a></p>
+{% endif %}
+{% endblock %}
